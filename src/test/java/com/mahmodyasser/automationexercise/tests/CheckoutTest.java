@@ -1,0 +1,95 @@
+package com.mahmodyasser.automationexercise.tests;
+
+import com.mahmodyasser.automationexercise.base.BaseTest;
+import com.mahmodyasser.automationexercise.pages.CartPage;
+import com.mahmodyasser.automationexercise.pages.CheckoutPage;
+import com.mahmodyasser.automationexercise.pages.HomePage;
+import com.mahmodyasser.automationexercise.pages.LoginPage;
+import com.mahmodyasser.automationexercise.pages.ProductsPage;
+import com.mahmodyasser.automationexercise.support.TestAccount;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+/**
+ * TC-AE-42..46: checkout for the registered user, ending with account deletion
+ * as cleanup. Sequential; depends on AuthAccountTest having registered the
+ * shared TestAccount earlier in the suite.
+ */
+public class CheckoutTest extends BaseTest {
+
+    private HomePage home() {
+        return new HomePage(driver, wait);
+    }
+
+    private CheckoutPage checkout() {
+        return new CheckoutPage(driver, wait);
+    }
+
+    @Test(priority = 1, description = "TC-AE-42 Login, add product, proceed to checkout")
+    public void loginAddProductAndProceedToCheckout() {
+        LoginPage login = new LoginPage(driver, wait);
+        login.open();
+        login.login(TestAccount.EMAIL, TestAccount.PASSWORD);
+        Assert.assertTrue(home().loggedInAsText().contains(TestAccount.NAME),
+            "Not logged in as " + TestAccount.NAME);
+
+        ProductsPage products = new ProductsPage(driver, wait);
+        products.open();
+        products.addToCartFromListing(1); // Blue Top, Rs. 500
+        Assert.assertEquals(products.cartModalTitle(), "Added!");
+        products.viewCartFromModal();
+
+        CartPage cart = new CartPage(driver, wait);
+        Assert.assertTrue(cart.hasItem("Blue Top"), "Blue Top not in cart before checkout");
+        cart.proceedToCheckout();
+        Assert.assertTrue(cart.currentUrl().contains("/checkout"),
+            "Expected checkout page, was " + cart.currentUrl());
+    }
+
+    @Test(priority = 2, dependsOnMethods = "loginAddProductAndProceedToCheckout",
+        description = "TC-AE-43 Verify address details and order review on checkout")
+    public void verifyAddressDetailsAndOrderReview() {
+        CheckoutPage checkout = checkout();
+        Assert.assertTrue(checkout.addressDetailsHeadingVisible(), "'Address Details' heading not visible");
+        Assert.assertTrue(checkout.reviewOrderHeadingVisible(), "'Review Your Order' heading not visible");
+        String address = checkout.deliveryAddressText();
+        Assert.assertTrue(address.contains(TestAccount.NAME), "Delivery name missing: " + address);
+        Assert.assertTrue(address.contains("123 Test Street"), "Delivery street missing: " + address);
+        Assert.assertTrue(address.contains("Cairo"), "Delivery city missing: " + address);
+        String review = checkout.orderReviewText();
+        Assert.assertTrue(review.contains("Blue Top"), "Blue Top missing from order review: " + review);
+        Assert.assertTrue(review.contains("Rs. 500"), "Total missing from order review: " + review);
+    }
+
+    @Test(priority = 3, dependsOnMethods = "verifyAddressDetailsAndOrderReview",
+        description = "TC-AE-44 Place order and submit the payment form")
+    public void placeOrderAndPay() {
+        CheckoutPage checkout = checkout();
+        checkout.enterCommentAndPlaceOrder("Automated practice order - please ignore.");
+        Assert.assertTrue(checkout.currentUrl().contains("/payment"),
+            "Expected payment page, was " + checkout.currentUrl());
+        checkout.pay(TestAccount.NAME, "4111111111111111", "123", "12", "2030");
+    }
+
+    @Test(priority = 4, dependsOnMethods = "placeOrderAndPay",
+        description = "TC-AE-45 Order placed confirmation with download-invoice link")
+    public void orderPlacedWithInvoiceLink() {
+        CheckoutPage checkout = checkout();
+        Assert.assertEquals(checkout.orderPlacedText(), "Order Placed!");
+        Assert.assertTrue(checkout.confirmationText().contains("Congratulations!"),
+            "Order confirmation message not shown");
+        Assert.assertTrue(checkout.downloadInvoiceHref().contains("download_invoice"),
+            "Download Invoice link missing or wrong: " + checkout.downloadInvoiceHref());
+        checkout.clickContinue();
+        Assert.assertTrue(home().sliderHeadingVisible(), "Home page not shown after Continue");
+    }
+
+    @Test(priority = 5, dependsOnMethods = "orderPlacedWithInvoiceLink",
+        description = "TC-AE-46 Delete account (cleanup)")
+    public void deleteAccount() {
+        home().deleteAccount();
+        LoginPage login = new LoginPage(driver, wait);
+        Assert.assertEquals(login.accountDeletedText(), "Account Deleted!");
+        login.clickContinue();
+    }
+}

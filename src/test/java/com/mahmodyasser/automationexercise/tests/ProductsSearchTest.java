@@ -1,0 +1,101 @@
+package com.mahmodyasser.automationexercise.tests;
+
+import com.mahmodyasser.automationexercise.base.BaseTest;
+import com.mahmodyasser.automationexercise.pages.ProductDetailPage;
+import com.mahmodyasser.automationexercise.pages.ProductsPage;
+import com.mahmodyasser.automationexercise.support.TestAccount;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+/** TC-AE-16..25: all-products listing, data-driven search, product detail, review. */
+public class ProductsSearchTest extends BaseTest {
+
+    private ProductsPage products() {
+        return new ProductsPage(driver, wait);
+    }
+
+    private ProductDetailPage detail() {
+        return new ProductDetailPage(driver, wait);
+    }
+
+    @Test(priority = 1, description = "TC-AE-16 All Products page lists the full catalogue")
+    public void allProductsPage() {
+        ProductsPage products = products();
+        products.open();
+        Assert.assertEquals(products.listingHeading(), "All Products");
+        Assert.assertTrue(products.productCount() >= 30,
+            "Expected 30+ products, got " + products.productCount());
+        Assert.assertEquals(products.firstProductName(), "Blue Top");
+    }
+
+    @DataProvider(name = "searchTerms")
+    public Object[][] searchTerms() {
+        return new Object[][]{
+            // search term, text the first result's name must contain
+            {"Blue Top", "Blue Top"},           // TC-AE-17
+            {"Men Tshirt", "Men Tshirt"},       // TC-AE-18
+            {"Sleeveless", "Sleeveless Dress"}, // TC-AE-19
+            {"Winter Top", "Winter Top"},       // TC-AE-20
+            {"Dress", "Dress"},                 // TC-AE-21 (multiple matches)
+        };
+    }
+
+    @Test(priority = 2, dataProvider = "searchTerms",
+        description = "TC-AE-17..21 Search returns matching products (data-driven)")
+    public void searchReturnsMatches(String term, String expectedInFirstResult) {
+        ProductsPage products = products();
+        products.open();
+        products.search(term);
+        Assert.assertEquals(products.listingHeading(), "Searched Products");
+        Assert.assertTrue(products.productCount() >= 1, "No results for search: " + term);
+        Assert.assertTrue(products.firstProductName().contains(expectedInFirstResult),
+            "First result '" + products.firstProductName() + "' should contain '"
+                + expectedInFirstResult + "' for search: " + term);
+    }
+
+    @Test(priority = 3, description = "TC-AE-22 Search with no matches shows an empty result list")
+    public void searchWithNoResults() {
+        ProductsPage products = products();
+        products.open();
+        products.search("zxqwnoproduct123");
+        Assert.assertEquals(products.listingHeading(), "Searched Products");
+        Assert.assertEquals(products.productCount(), 0, "Expected no products for a nonsense term");
+    }
+
+    @Test(priority = 4, description = "TC-AE-23 Product detail shows name, category and price")
+    public void productDetailBasicInfo() {
+        ProductsPage products = products();
+        products.open();
+        products.viewProduct(1);
+        ProductDetailPage detail = detail();
+        Assert.assertEquals(detail.productName(), "Blue Top");
+        Assert.assertTrue(detail.categoryText().contains("Women > Tops"),
+            "Unexpected category: " + detail.categoryText());
+        Assert.assertEquals(detail.priceText(), "Rs. 500");
+    }
+
+    @Test(priority = 5, description = "TC-AE-24 Product detail shows availability, condition, brand, quantity")
+    public void productDetailMetaInfo() {
+        ProductDetailPage detail = detail();
+        detail.open(1);
+        Assert.assertTrue(detail.availabilityText().contains("In Stock"),
+            "Unexpected availability: " + detail.availabilityText());
+        Assert.assertTrue(detail.conditionText().contains("New"),
+            "Unexpected condition: " + detail.conditionText());
+        Assert.assertTrue(detail.brandText().contains("Polo"),
+            "Unexpected brand: " + detail.brandText());
+        Assert.assertEquals(detail.quantityValue(), "1");
+        Assert.assertTrue(detail.addToCartButtonVisible(), "Add to cart button not visible");
+    }
+
+    @Test(priority = 6, description = "TC-AE-25 Submit a product review from the detail page")
+    public void submitProductReview() {
+        ProductDetailPage detail = detail();
+        detail.open(1);
+        detail.submitReview(TestAccount.NAME, TestAccount.EMAIL,
+            "Good quality top, fits as expected. Reviewed during automation practice.");
+        Assert.assertTrue(detail.reviewSuccessText().contains("Thank you for your review."),
+            "Review success message not shown");
+    }
+}

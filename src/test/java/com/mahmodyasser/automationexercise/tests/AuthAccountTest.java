@@ -1,0 +1,85 @@
+package com.mahmodyasser.automationexercise.tests;
+
+import com.mahmodyasser.automationexercise.base.BaseTest;
+import com.mahmodyasser.automationexercise.pages.HomePage;
+import com.mahmodyasser.automationexercise.pages.LoginPage;
+import com.mahmodyasser.automationexercise.support.TestAccount;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+/**
+ * TC-AE-36..41: account lifecycle. Sequential because every step depends on the
+ * one registered account (unique email per run, shared via TestAccount); the
+ * account is deleted at the end of CheckoutTest.
+ */
+public class AuthAccountTest extends BaseTest {
+
+    private HomePage home() {
+        return new HomePage(driver, wait);
+    }
+
+    private LoginPage login() {
+        return new LoginPage(driver, wait);
+    }
+
+    @Test(priority = 1, description = "TC-AE-36 Register a new user with a unique email")
+    public void registerNewUser() {
+        HomePage home = home();
+        home.openHome();
+        Assert.assertTrue(home.title().contains("Automation Exercise"));
+        home.clickNav("/login");
+        LoginPage login = login();
+        Assert.assertTrue(login.signupHeadingVisible(), "'New User Signup!' heading not visible");
+        login.signup(TestAccount.NAME, TestAccount.EMAIL);
+        login.fillRegistrationForm(TestAccount.PASSWORD);
+        Assert.assertEquals(login.accountCreatedText(), "Account Created!");
+        login.clickContinue();
+        Assert.assertTrue(home.loggedInAsText().contains(TestAccount.NAME),
+            "Not logged in as " + TestAccount.NAME);
+    }
+
+    @Test(priority = 2, dependsOnMethods = "registerNewUser",
+        description = "TC-AE-37 Register with an existing email shows an error")
+    public void registerWithExistingEmail() {
+        home().logout();
+        LoginPage login = login();
+        Assert.assertTrue(login.signupHeadingVisible(), "'New User Signup!' heading not visible");
+        login.signup(TestAccount.NAME, TestAccount.EMAIL);
+        Assert.assertTrue(login.signupErrorText().contains("Email Address already exist!"),
+            "Existing-email error not shown");
+    }
+
+    @Test(priority = 3, dependsOnMethods = "registerWithExistingEmail",
+        description = "TC-AE-38 Login with a wrong password shows an error")
+    public void invalidLogin() {
+        LoginPage login = login();
+        login.login(TestAccount.EMAIL, "WrongPass123");
+        Assert.assertEquals(login.loginErrorText(), "Your email or password is incorrect!");
+    }
+
+    @Test(priority = 4, dependsOnMethods = "invalidLogin",
+        description = "TC-AE-39 Login with empty fields is blocked by browser validation")
+    public void emptyLogin() {
+        LoginPage login = login();
+        login.login("", "");
+        Assert.assertTrue(login.currentUrl().contains("/login"),
+            "Empty login should stay on the login page, was " + login.currentUrl());
+        Assert.assertFalse(login.loginEmailValidationMessage().isBlank(),
+            "Expected a browser validation message for the empty email field");
+    }
+
+    @Test(priority = 5, dependsOnMethods = "emptyLogin",
+        description = "TC-AE-40 Login with valid credentials")
+    public void validLogin() {
+        login().login(TestAccount.EMAIL, TestAccount.PASSWORD);
+        Assert.assertTrue(home().loggedInAsText().contains(TestAccount.NAME),
+            "Not logged in as " + TestAccount.NAME);
+    }
+
+    @Test(priority = 6, dependsOnMethods = "validLogin",
+        description = "TC-AE-41 Logout returns to the login page")
+    public void logout() {
+        home().logout();
+        Assert.assertTrue(login().loginHeadingVisible(), "'Login to your account' heading not visible");
+    }
+}

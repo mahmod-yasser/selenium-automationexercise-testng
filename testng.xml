@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="AutomationExercise Suite"><test name="Tests"><classes>
-<class name="com.mahmodyasser.automationexercise.tests.AutomationExerciseTest"/></classes></test></suite>
+<!-- Class order matters: AuthAccountTest registers the shared account that
+     CheckoutTest then checks out with and deletes as cleanup. -->
+<suite name="AutomationExercise Suite">
+    <test name="Tests">
+        <classes>
+            <class name="com.mahmodyasser.automationexercise.tests.HomeNavigationTest"/>
+            <class name="com.mahmodyasser.automationexercise.tests.CategoryBrandTest"/>
+            <class name="com.mahmodyasser.automationexercise.tests.ProductsSearchTest"/>
+            <class name="com.mahmodyasser.automationexercise.tests.CartTest"/>
+            <class name="com.mahmodyasser.automationexercise.tests.SubscriptionContactScrollTest"/>
+            <class name="com.mahmodyasser.automationexercise.tests.AuthAccountTest"/>
+            <class name="com.mahmodyasser.automationexercise.tests.CheckoutTest"/>
+        </classes>
+    </test>
+</suite>
