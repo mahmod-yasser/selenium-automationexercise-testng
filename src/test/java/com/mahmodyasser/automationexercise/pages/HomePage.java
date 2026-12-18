@@ -15,7 +15,11 @@ public class HomePage extends BasePage {
     }
 
     public boolean sliderHeadingVisible() {
-        return textVisible("Full-Fledged practice website for Automation Engineers");
+        // Carousel slides rotate; any displayed slide heading counts.
+        dismissAds();
+        return wait.until(d -> d.findElements(By.cssSelector(".carousel-inner h2")).stream()
+            .anyMatch(e -> e.isDisplayed()
+                && e.getText().contains("Full-Fledged practice website for Automation Engineers")));
     }
 
     /** Click a header nav link by href, e.g. "/products", "/view_cart", "/login". */
@@ -30,8 +34,9 @@ public class HomePage extends BasePage {
     }
 
     public List<String> brandNames() {
+        // Sidebar entries render as "(6)\nPOLO": strip the count, keep the name.
         return visAll(By.cssSelector(".brands-name ul li a")).stream()
-            .map(e -> e.getText().trim())
+            .map(e -> e.getText().replaceAll("\\(\\d+\\)", "").replaceAll("\\s+", " ").trim())
             .toList();
     }
 
@@ -57,6 +62,12 @@ public class HomePage extends BasePage {
     public void scrollToBottom() {
         dismissAds();
         js().executeScript("window.scrollTo(0, document.body.scrollHeight);");
+    }
+
+    /** Full text of the footer subscription widget (heading + blurb + form). */
+    public String subscriptionWidgetText() {
+        return text(By.xpath("//div[contains(@class,'single-widget')]"
+            + "[.//h2[normalize-space()='Subscription']]"));
     }
 
     public boolean subscriptionHeadingVisible() {

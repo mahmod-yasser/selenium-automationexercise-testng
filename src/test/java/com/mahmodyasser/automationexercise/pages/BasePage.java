@@ -31,8 +31,8 @@ public abstract class BasePage {
     public void dismissAds() {
         try {
             js().executeScript(
-                "document.querySelectorAll('#google_vignette,iframe[title=\"Advertisement\"],[id^=\"aswift_\"]')"
-                    + ".forEach(e=>e.remove());");
+                "document.querySelectorAll('#google_vignette,iframe[title=\"Advertisement\"],[id^=\"aswift_\"],"
+                    + "iframe[id^=\"google_ads\"],ins.adsbygoogle').forEach(e=>e.remove());");
         } catch (Exception ignored) {
         }
     }
@@ -61,7 +61,7 @@ public abstract class BasePage {
         js().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
         try {
             element.click();
-        } catch (ElementNotInteractableException ex) { // incl. ElementClickInterceptedException
+        } catch (ElementNotInteractableException | org.openqa.selenium.StaleElementReferenceException ex) {
             dismissAds();
             js().executeScript("arguments[0].click();", element);
         }
@@ -74,7 +74,10 @@ public abstract class BasePage {
     }
 
     protected String text(By by) {
-        return vis(by).getText().trim();
+        // Site headings have inconsistent case/extra spaces in the DOM
+        // (e.g. "BRAND -  Polo PRODUCTS"); collapse whitespace here and let
+        // callers compare case-insensitively where it matters.
+        return vis(by).getText().replaceAll("\\s+", " ").trim();
     }
 
     protected void selectByValue(By by, String value) {
@@ -99,7 +102,13 @@ public abstract class BasePage {
     }
 
     public boolean textVisible(String text) {
-        return vis(By.xpath("//*[contains(normalize-space(text()),'" + text + "')]")).isDisplayed();
+        // Case-insensitive (headings render as e.g. "ALL PRODUCTS" / "TEST CASES")
+        // and any displayed match counts, in case a hidden duplicate exists.
+        dismissAds();
+        String lower = text.toLowerCase();
+        By by = By.xpath("//*[contains(translate(normalize-space(text()),"
+            + "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + lower + "')]");
+        return wait.until(d -> d.findElements(by).stream().anyMatch(WebElement::isDisplayed));
     }
 
     // --- Site-wide header ---
@@ -121,7 +130,8 @@ public abstract class BasePage {
     }
 
     public void viewCartFromModal() {
-        click(By.xpath("//div[@id='cartModal']//a[text()='View Cart']"));
+        // Link text is wrapped in <u>, so a[text()='View Cart'] never matches.
+        click(By.cssSelector("#cartModal a[href='/view_cart']"));
     }
 
     public void continueShoppingFromModal() {

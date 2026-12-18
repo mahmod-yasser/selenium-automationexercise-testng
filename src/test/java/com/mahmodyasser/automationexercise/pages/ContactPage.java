@@ -37,5 +37,12 @@ public class ContactPage extends BasePage {
 
     public void clickHome() {
         click(By.xpath("//span[contains(text(),'Home')]/parent::a"));
+        try {
+            wait.until(d -> !d.getCurrentUrl().contains("/contact_us"));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            // Ad vignette can swallow the navigation; clear it and go home directly.
+            dismissAds();
+            driver.get(BASE);
+        }
     }
 }

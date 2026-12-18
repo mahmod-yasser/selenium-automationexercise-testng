@@ -16,7 +16,7 @@ Scenarios follow the site's own published test cases where UI-sensible.
 | TC-AE-08 | Category Women → Dress | "Women - Dress Products", products listed |
 | TC-AE-09 | Category Women → Tops | "Women - Tops Products", products listed |
 | TC-AE-10 | Category Men → Tshirts | "Men - Tshirts Products", products listed |
-| TC-AE-11 | Category Kids → Dress | "Kids - Dress Products", products listed |
+| TC-AE-11 | Category Kids → Tops & Shirts | "Kids - Tops & Shirts Products", products listed |
 | TC-AE-12 | Brands sidebar | 8+ brands listed, incl. Polo and Madame |
 | TC-AE-13 | Brand page: Polo | "Brand - Polo Products", products listed |
 | TC-AE-14 | Brand page: Madame | "Brand - Madame Products", products listed |

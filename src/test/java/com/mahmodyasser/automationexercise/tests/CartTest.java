@@ -29,7 +29,7 @@ public class CartTest extends BaseTest {
         cart.clickEmptyCartProductsLink();
         Assert.assertTrue(cart.currentUrl().contains("/products"),
             "Expected products page, was " + cart.currentUrl());
-        Assert.assertEquals(new ProductsPage(driver, wait).listingHeading(), "All Products");
+        Assert.assertTrue(new ProductsPage(driver, wait).listingHeading().equalsIgnoreCase("All Products"));
     }
 
     @Test(priority = 1, description = "TC-AE-26 Add Blue Top to cart from the products listing")

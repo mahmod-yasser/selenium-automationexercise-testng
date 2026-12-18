@@ -28,7 +28,8 @@ public class CheckoutPage extends BasePage {
     }
 
     public String orderReviewText() {
-        return text(By.cssSelector("table#cart_info_table"));
+        // Checkout review table has no cart_info_table id (that's the cart page).
+        return text(By.cssSelector("#cart_items table"));
     }
 
     public void enterCommentAndPlaceOrder(String comment) {

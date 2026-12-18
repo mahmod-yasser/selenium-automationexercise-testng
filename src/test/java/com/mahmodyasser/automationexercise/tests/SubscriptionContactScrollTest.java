@@ -43,8 +43,9 @@ public class SubscriptionContactScrollTest extends BaseTest {
         home.openHome();
         home.scrollToBottom();
         Assert.assertTrue(home.subscriptionHeadingVisible(), "Subscription heading not visible after scrolling down");
-        Assert.assertTrue(home.textVisible("Get the most recent updates from our site"),
-            "Subscription footer text not visible after scrolling down");
+        Assert.assertTrue(home.subscriptionWidgetText().toLowerCase().contains("most recent updates"),
+            "Subscription footer text not visible after scrolling down, widget was: "
+                + home.subscriptionWidgetText());
     }
 
     @Test(priority = 4, description = "TC-AE-35 Scroll-up arrow returns to the top of the home page")

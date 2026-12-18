@@ -23,7 +23,7 @@ public class ProductsSearchTest extends BaseTest {
     public void allProductsPage() {
         ProductsPage products = products();
         products.open();
-        Assert.assertEquals(products.listingHeading(), "All Products");
+        Assert.assertTrue(products.listingHeading().equalsIgnoreCase("All Products"), "Heading was: " + products.listingHeading());
         Assert.assertTrue(products.productCount() >= 30,
             "Expected 30+ products, got " + products.productCount());
         Assert.assertEquals(products.firstProductName(), "Blue Top");
@@ -47,7 +47,7 @@ public class ProductsSearchTest extends BaseTest {
         ProductsPage products = products();
         products.open();
         products.search(term);
-        Assert.assertEquals(products.listingHeading(), "Searched Products");
+        Assert.assertTrue(products.listingHeading().equalsIgnoreCase("Searched Products"), "Heading was: " + products.listingHeading());
         Assert.assertTrue(products.productCount() >= 1, "No results for search: " + term);
         Assert.assertTrue(products.firstProductName().contains(expectedInFirstResult),
             "First result '" + products.firstProductName() + "' should contain '"
@@ -59,7 +59,7 @@ public class ProductsSearchTest extends BaseTest {
         ProductsPage products = products();
         products.open();
         products.search("zxqwnoproduct123");
-        Assert.assertEquals(products.listingHeading(), "Searched Products");
+        Assert.assertTrue(products.listingHeading().equalsIgnoreCase("Searched Products"), "Heading was: " + products.listingHeading());
         Assert.assertEquals(products.productCount(), 0, "Expected no products for a nonsense term");
     }
 
@@ -109,6 +109,6 @@ public class ProductsSearchTest extends BaseTest {
         Assert.assertTrue(products.waitCartModalHidden(), "Cart modal still visible after Continue Shopping");
         Assert.assertTrue(products.currentUrl().contains("/products"),
             "Expected to stay on products page, was " + products.currentUrl());
-        Assert.assertEquals(products.listingHeading(), "All Products");
+        Assert.assertTrue(products.listingHeading().equalsIgnoreCase("All Products"), "Heading was: " + products.listingHeading());
     }
 }

@@ -32,7 +32,7 @@ public class AuthAccountTest extends BaseTest {
         Assert.assertTrue(login.signupHeadingVisible(), "'New User Signup!' heading not visible");
         login.signup(TestAccount.NAME, TestAccount.EMAIL);
         login.fillRegistrationForm(TestAccount.PASSWORD);
-        Assert.assertEquals(login.accountCreatedText(), "Account Created!");
+        Assert.assertTrue(login.accountCreatedText().equalsIgnoreCase("Account Created!"), "Was: " + login.accountCreatedText());
         login.clickContinue();
         Assert.assertTrue(home.loggedInAsText().contains(TestAccount.NAME),
             "Not logged in as " + TestAccount.NAME);

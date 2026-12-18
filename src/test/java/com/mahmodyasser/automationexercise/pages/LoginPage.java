@@ -61,7 +61,7 @@ public class LoginPage extends BasePage {
         selectByValue(By.cssSelector("select[data-qa='years']"), "1995");
         type(By.cssSelector("input[data-qa='first_name']"), "Mahmod");
         type(By.cssSelector("input[data-qa='last_name']"), "QA");
-        type(By.cssSelector("input[data-qa='address1']"), "123 Test Street");
+        type(By.cssSelector("input[data-qa='address']"), "123 Test Street");
         selectByVisibleText(By.cssSelector("select[data-qa='country']"), "India");
         type(By.cssSelector("input[data-qa='state']"), "Cairo");
         type(By.cssSelector("input[data-qa='city']"), "Cairo");
@@ -75,7 +75,7 @@ public class LoginPage extends BasePage {
     }
 
     public String accountDeletedText() {
-        return text(By.xpath("//b[text()='Account Deleted!']"));
+        return text(By.cssSelector("h2[data-qa='account-deleted']"));
     }
 
     public void clickContinue() {

@@ -84,7 +84,7 @@ public class CheckoutTest extends BaseTest {
         description = "TC-AE-45 Order placed confirmation with download-invoice link")
     public void orderPlacedWithInvoiceLink() {
         CheckoutPage checkout = checkout();
-        Assert.assertEquals(checkout.orderPlacedText(), "Order Placed!");
+        Assert.assertTrue(checkout.orderPlacedText().equalsIgnoreCase("Order Placed!"), "Was: " + checkout.orderPlacedText());
         Assert.assertTrue(checkout.confirmationText().contains("Congratulations!"),
             "Order confirmation message not shown");
         Assert.assertTrue(checkout.downloadInvoiceHref().contains("download_invoice"),
@@ -98,7 +98,7 @@ public class CheckoutTest extends BaseTest {
     public void deleteAccount() {
         home().deleteAccount();
         LoginPage login = new LoginPage(driver, wait);
-        Assert.assertEquals(login.accountDeletedText(), "Account Deleted!");
+        Assert.assertTrue(login.accountDeletedText().equalsIgnoreCase("Account Deleted!"), "Was: " + login.accountDeletedText());
         login.clickContinue();
     }
 }

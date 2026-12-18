@@ -27,7 +27,7 @@ public class CategoryBrandTest extends BaseTest {
             {"Women", "/category_products/1", "Women - Dress Products"},   // TC-AE-08
             {"Women", "/category_products/2", "Women - Tops Products"},    // TC-AE-09
             {"Men", "/category_products/3", "Men - Tshirts Products"},     // TC-AE-10
-            {"Kids", "/category_products/5", "Kids - Dress Products"},     // TC-AE-11
+            {"Kids", "/category_products/5", "Kids - Tops & Shirts Products"},     // TC-AE-11
         };
     }
 
@@ -37,7 +37,8 @@ public class CategoryBrandTest extends BaseTest {
         HomePage home = home();
         home.openHome();
         home.openCategory(category, subcategoryHref);
-        Assert.assertEquals(products().listingHeading(), expectedHeading);
+        Assert.assertTrue(products().listingHeading().equalsIgnoreCase(expectedHeading),
+            "Expected heading '" + expectedHeading + "' but was '" + products().listingHeading() + "'");
         Assert.assertTrue(products().productCount() > 0,
             "No products listed for " + expectedHeading);
     }
@@ -48,8 +49,8 @@ public class CategoryBrandTest extends BaseTest {
         home.openHome();
         List<String> brands = home.brandNames();
         Assert.assertTrue(brands.size() >= 8, "Expected at least 8 brands, got " + brands);
-        Assert.assertTrue(brands.stream().anyMatch(b -> b.contains("Polo")), "Polo missing: " + brands);
-        Assert.assertTrue(brands.stream().anyMatch(b -> b.contains("Madame")), "Madame missing: " + brands);
+        Assert.assertTrue(brands.stream().anyMatch(b -> b.equalsIgnoreCase("Polo")), "Polo missing: " + brands);
+        Assert.assertTrue(brands.stream().anyMatch(b -> b.equalsIgnoreCase("Madame")), "Madame missing: " + brands);
     }
 
     @DataProvider(name = "brands")
@@ -67,7 +68,8 @@ public class CategoryBrandTest extends BaseTest {
         HomePage home = home();
         home.openHome();
         home.openBrand(brand);
-        Assert.assertEquals(products().listingHeading(), expectedHeading);
+        Assert.assertTrue(products().listingHeading().equalsIgnoreCase(expectedHeading),
+            "Expected heading '" + expectedHeading + "' but was '" + products().listingHeading() + "'");
         Assert.assertTrue(products().productCount() > 0,
             "No products listed for " + expectedHeading);
     }
