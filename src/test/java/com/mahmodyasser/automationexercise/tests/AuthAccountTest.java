@@ -8,7 +8,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 /**
- * TC-AE-36..41: account lifecycle. Sequential because every step depends on the
+ * TC-AE-36..41, 52: account lifecycle. Sequential because every step depends on the
  * one registered account (unique email per run, shared via TestAccount); the
  * account is deleted at the end of CheckoutTest.
  */
@@ -81,5 +81,14 @@ public class AuthAccountTest extends BaseTest {
     public void logout() {
         home().logout();
         Assert.assertTrue(login().loginHeadingVisible(), "'Login to your account' heading not visible");
+    }
+
+    @Test(priority = 7, dependsOnMethods = "logout",
+        description = "TC-AE-52 Login with an unknown email shows an error")
+    public void loginWithUnknownEmailShowsError() {
+        LoginPage login = login();
+        login.open();
+        login.login("unknown_" + System.currentTimeMillis() + "@test.com", TestAccount.PASSWORD);
+        Assert.assertEquals(login.loginErrorText(), "Your email or password is incorrect!");
     }
 }

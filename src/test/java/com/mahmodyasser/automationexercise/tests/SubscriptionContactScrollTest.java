@@ -7,7 +7,7 @@ import com.mahmodyasser.automationexercise.support.TestAccount;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-/** TC-AE-32..35: home subscription, contact form, scroll down/up arrow. */
+/** TC-AE-32..35, 51: home subscription (valid + invalid email), contact form, scroll. */
 public class SubscriptionContactScrollTest extends BaseTest {
 
     private HomePage home() {
@@ -55,5 +55,16 @@ public class SubscriptionContactScrollTest extends BaseTest {
         home.clickScrollUpArrow();
         home.waitScrolledToTop();
         Assert.assertTrue(home.sliderHeadingVisible(), "Slider heading not visible after scrolling up");
+    }
+
+    @Test(priority = 5, description = "TC-AE-51 Subscribe with an invalid email is blocked by validation")
+    public void subscriptionWithInvalidEmailIsBlocked() {
+        HomePage home = home();
+        home.openHome();
+        home.subscribe("not-an-email");
+        Assert.assertFalse(home.subscriptionEmailValidationMessage().isBlank(),
+            "Expected a browser validation message for the invalid subscription email");
+        Assert.assertFalse(home.subscriptionSuccessVisible(),
+            "Subscription success message shown for an invalid email");
     }
 }

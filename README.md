@@ -5,7 +5,7 @@ following the site's own published test cases where UI-sensible.
 
 ## What it covers
 
-**46 test executions** (32 `@Test` methods; four are data-driven: nav links ×6,
+**53 test executions** (39 `@Test` methods; four are data-driven: nav links ×6,
 categories ×4, brands ×3, search terms ×5). Scenarios: [TEST_CASES.md](TEST_CASES.md).
 
 - **Home & navigation** — homepage load; Products / Cart / Signup-Login /
@@ -14,17 +14,20 @@ categories ×4, brands ×3, search terms ×5). Scenarios: [TEST_CASES.md](TEST_C
   brands sidebar, brand product pages.
 - **Products & search** — all-products catalogue, data-driven search (incl. a
   no-result term), product detail (name/category/price/availability/condition/
-  brand/quantity), submitting a product review.
-- **Cart** — add from listing, verify row price/qty/total, add from detail with
-  quantity 4 (total = 4 × price), recommended-items add, remove item,
-  footer subscription on the cart page.
-- **Subscription, contact, scrolling** — home-page subscription, Contact Us
-  form submit + success + back home, scroll down to footer, scroll-up arrow.
+  brand/quantity), submitting a product review, Continue Shopping from the
+  "Added!" modal staying on the products page.
+- **Cart** — empty-cart message + products link, add from listing, verify row
+  price/qty/total, add from detail with quantity 4 (total = 4 × price),
+  recommended-items add, remove item, footer subscription on the cart page,
+  cart persistence across navigation, guest checkout register/login prompt.
+- **Subscription, contact, scrolling** — home-page subscription (valid and
+  invalid email), Contact Us form submit + success + back home, scroll down
+  to footer, scroll-up arrow.
 - **Account** — register with a unique email per run, existing-email error,
-  invalid/empty/valid login, logout.
+  invalid/empty/unknown-email/valid login, logout.
 - **Checkout** — registered-user flow: add product, proceed, address details,
-  order review, place order, payment form, "Order Placed!", download-invoice
-  link, then account deletion as cleanup.
+  order review, billing address, place order, payment form, "Order Placed!",
+  download-invoice link, then account deletion as cleanup.
 
 Guest areas run independently; cart, account and checkout classes are sequential
 where state matters (one shared registered account, deleted at the end).

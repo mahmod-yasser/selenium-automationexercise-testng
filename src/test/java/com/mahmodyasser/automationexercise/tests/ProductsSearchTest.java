@@ -8,7 +8,7 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-/** TC-AE-16..25: all-products listing, data-driven search, product detail, review. */
+/** TC-AE-16..25, 47: listing, data-driven search, product detail, review, cart modal. */
 public class ProductsSearchTest extends BaseTest {
 
     private ProductsPage products() {
@@ -97,5 +97,18 @@ public class ProductsSearchTest extends BaseTest {
             "Good quality top, fits as expected. Reviewed during automation practice.");
         Assert.assertTrue(detail.reviewSuccessText().contains("Thank you for your review."),
             "Review success message not shown");
+    }
+
+    @Test(priority = 7, description = "TC-AE-47 Continue Shopping closes the cart modal and stays on products")
+    public void continueShoppingFromModalKeepsUserOnProducts() {
+        ProductsPage products = products();
+        products.open();
+        products.addToCartFromListing(1); // Blue Top
+        Assert.assertEquals(products.cartModalTitle(), "Added!");
+        products.continueShoppingFromModal();
+        Assert.assertTrue(products.waitCartModalHidden(), "Cart modal still visible after Continue Shopping");
+        Assert.assertTrue(products.currentUrl().contains("/products"),
+            "Expected to stay on products page, was " + products.currentUrl());
+        Assert.assertEquals(products.listingHeading(), "All Products");
     }
 }

@@ -1,6 +1,6 @@
 # Test Cases — AutomationExercise
 
-46 test executions: 32 `@Test` methods, four of them data-driven
+53 test executions: 39 `@Test` methods, four of them data-driven
 (nav links ×6, categories ×4, brands ×3, search terms ×5).
 Scenarios follow the site's own published test cases where UI-sensible.
 
@@ -52,3 +52,10 @@ Scenarios follow the site's own published test cases where UI-sensible.
 | TC-AE-44 | Place order, submit payment form | `/payment`, card form accepted |
 | TC-AE-45 | Order placed + invoice link | "Order Placed!", congratulations text, Download Invoice link present, Continue → home |
 | TC-AE-46 | Delete account (cleanup) | "Account Deleted!" |
+| TC-AE-47 | Continue Shopping from the "Added!" modal | Modal closes, stays on `/products`, "All Products" |
+| TC-AE-48 | Empty cart (guest, before adding anything) | "Cart is empty!", here-link opens `/products` |
+| TC-AE-49 | Cart persistence: home, then back to cart | Men Tshirt still there, qty 4, total Rs. 1600 |
+| TC-AE-50 | Guest proceeds to checkout | "Register / Login" prompt, Continue On Cart stays on `/view_cart` |
+| TC-AE-51 | Subscribe with an invalid email | Browser validation message, no success message |
+| TC-AE-52 | Login with an unknown email | "Your email or password is incorrect!" |
+| TC-AE-53 | Billing address on checkout | Registered name/street/city, matching delivery address |

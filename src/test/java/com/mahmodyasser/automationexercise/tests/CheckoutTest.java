@@ -11,7 +11,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 /**
- * TC-AE-42..46: checkout for the registered user, ending with account deletion
+ * TC-AE-42..46, 53: checkout for the registered user, ending with account deletion
  * as cleanup. Sequential; depends on AuthAccountTest having registered the
  * shared TestAccount earlier in the suite.
  */
@@ -62,6 +62,15 @@ public class CheckoutTest extends BaseTest {
     }
 
     @Test(priority = 3, dependsOnMethods = "verifyAddressDetailsAndOrderReview",
+        description = "TC-AE-53 Billing address matches the registered address")
+    public void billingAddressMatchesRegisteredAddress() {
+        String billing = checkout().billingAddressText();
+        Assert.assertTrue(billing.contains(TestAccount.NAME), "Billing name missing: " + billing);
+        Assert.assertTrue(billing.contains("123 Test Street"), "Billing street missing: " + billing);
+        Assert.assertTrue(billing.contains("Cairo"), "Billing city missing: " + billing);
+    }
+
+    @Test(priority = 4, dependsOnMethods = "billingAddressMatchesRegisteredAddress",
         description = "TC-AE-44 Place order and submit the payment form")
     public void placeOrderAndPay() {
         CheckoutPage checkout = checkout();
@@ -71,7 +80,7 @@ public class CheckoutTest extends BaseTest {
         checkout.pay(TestAccount.NAME, "4111111111111111", "123", "12", "2030");
     }
 
-    @Test(priority = 4, dependsOnMethods = "placeOrderAndPay",
+    @Test(priority = 5, dependsOnMethods = "placeOrderAndPay",
         description = "TC-AE-45 Order placed confirmation with download-invoice link")
     public void orderPlacedWithInvoiceLink() {
         CheckoutPage checkout = checkout();
@@ -84,7 +93,7 @@ public class CheckoutTest extends BaseTest {
         Assert.assertTrue(home().sliderHeadingVisible(), "Home page not shown after Continue");
     }
 
-    @Test(priority = 5, dependsOnMethods = "orderPlacedWithInvoiceLink",
+    @Test(priority = 6, dependsOnMethods = "orderPlacedWithInvoiceLink",
         description = "TC-AE-46 Delete account (cleanup)")
     public void deleteAccount() {
         home().deleteAccount();

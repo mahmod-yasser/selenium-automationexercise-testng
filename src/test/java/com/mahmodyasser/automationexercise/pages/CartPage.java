@@ -52,6 +52,19 @@ public class CartPage extends BasePage {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(rowBy(productName)));
     }
 
+    public void clickEmptyCartProductsLink() {
+        click(By.cssSelector("#empty_cart a[href='/products']"));
+    }
+
+    /** Prompt shown when a guest tries to check out. */
+    public String guestCheckoutPromptText() {
+        return text(By.xpath("//div[@id='checkoutModal']//p[contains(text(),'Register / Login')]"));
+    }
+
+    public void continueOnCartFromCheckoutModal() {
+        click(By.xpath("//div[@id='checkoutModal']//button[contains(text(),'Continue On Cart')]"));
+    }
+
     public void proceedToCheckout() {
         click(By.cssSelector("a.btn.check_out"));
     }

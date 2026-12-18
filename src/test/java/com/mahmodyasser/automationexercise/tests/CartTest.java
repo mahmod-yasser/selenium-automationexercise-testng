@@ -9,14 +9,27 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 /**
- * TC-AE-26..31: cart behaviour as a guest. Sequential within the class because
- * each step builds on the same cart (add from listing -> verify -> add with
- * quantity -> recommended item -> remove -> subscribe from the cart page).
+ * TC-AE-26..31, 48..50: cart behaviour as a guest. Sequential within the class
+ * because each step builds on the same cart (empty cart -> add from listing ->
+ * verify -> add with quantity -> recommended item -> remove -> subscribe from
+ * the cart page -> persistence -> guest checkout prompt).
  */
 public class CartTest extends BaseTest {
 
     private CartPage cart() {
         return new CartPage(driver, wait);
+    }
+
+    @Test(priority = 0, description = "TC-AE-48 Empty cart shows a message and a link to products")
+    public void emptyCartShowsMessageAndProductsLink() {
+        CartPage cart = cart();
+        cart.open();
+        Assert.assertTrue(cart.emptyCartMessageVisible(), "Empty-cart message not visible");
+        Assert.assertTrue(cart.textVisible("Cart is empty!"), "'Cart is empty!' text not visible");
+        cart.clickEmptyCartProductsLink();
+        Assert.assertTrue(cart.currentUrl().contains("/products"),
+            "Expected products page, was " + cart.currentUrl());
+        Assert.assertEquals(new ProductsPage(driver, wait).listingHeading(), "All Products");
     }
 
     @Test(priority = 1, description = "TC-AE-26 Add Blue Top to cart from the products listing")
@@ -84,5 +97,30 @@ public class CartTest extends BaseTest {
         cart.subscribe("subscriber_" + System.currentTimeMillis() + "@test.com");
         Assert.assertTrue(cart.subscriptionSuccessText().contains("You have been successfully subscribed!"),
             "Subscription success message not shown on cart page");
+    }
+
+    @Test(priority = 7, dependsOnMethods = "subscriptionOnCartPage",
+        description = "TC-AE-49 Cart contents persist after navigating away and back")
+    public void cartPersistsAfterNavigatingAwayAndBack() {
+        new HomePage(driver, wait).openHome();
+        CartPage cart = cart();
+        cart.open();
+        Assert.assertTrue(cart.hasItem("Men Tshirt"), "Men Tshirt missing after navigating away and back");
+        Assert.assertEquals(cart.rowQuantity("Men Tshirt"), "4");
+        Assert.assertEquals(cart.rowTotal("Men Tshirt"), "Rs. 1600");
+    }
+
+    @Test(priority = 8, dependsOnMethods = "cartPersistsAfterNavigatingAwayAndBack",
+        description = "TC-AE-50 Guest checkout prompts to register or log in")
+    public void guestCheckoutPromptsRegisterOrLogin() {
+        CartPage cart = cart();
+        cart.open();
+        cart.proceedToCheckout();
+        Assert.assertTrue(cart.guestCheckoutPromptText().contains("Register / Login"),
+            "Guest checkout prompt not shown");
+        cart.continueOnCartFromCheckoutModal();
+        Assert.assertTrue(cart.currentUrl().contains("/view_cart"),
+            "Expected to stay on cart page, was " + cart.currentUrl());
+        Assert.assertTrue(cart.hasItem("Men Tshirt"), "Men Tshirt missing after Continue On Cart");
     }
 }

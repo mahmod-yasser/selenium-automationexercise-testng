@@ -23,6 +23,10 @@ public class CheckoutPage extends BasePage {
         return text(By.id("address_delivery"));
     }
 
+    public String billingAddressText() {
+        return text(By.id("address_invoice"));
+    }
+
     public String orderReviewText() {
         return text(By.cssSelector("table#cart_info_table"));
     }

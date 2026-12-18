@@ -128,6 +128,10 @@ public abstract class BasePage {
         click(By.cssSelector("#cartModal button.close-modal"));
     }
 
+    public boolean waitCartModalHidden() {
+        return wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("cartModal")));
+    }
+
     // --- Footer subscription widget (present on home, cart and most pages) ---
     public void subscribe(String email) {
         type(By.id("susbscribe_email"), email);
@@ -136,5 +140,17 @@ public abstract class BasePage {
 
     public String subscriptionSuccessText() {
         return text(By.id("success-subscribe"));
+    }
+
+    public boolean subscriptionSuccessVisible() {
+        dismissAds();
+        return driver.findElements(By.id("success-subscribe")).stream()
+            .anyMatch(WebElement::isDisplayed);
+    }
+
+    /** Browser-native validation message for the (type=email) subscription field. */
+    public String subscriptionEmailValidationMessage() {
+        Object message = vis(By.id("susbscribe_email")).getDomProperty("validationMessage");
+        return message == null ? "" : message.toString();
     }
 }
