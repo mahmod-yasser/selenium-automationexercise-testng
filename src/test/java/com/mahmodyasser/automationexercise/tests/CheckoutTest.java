@@ -8,14 +8,28 @@ import com.mahmodyasser.automationexercise.pages.LoginPage;
 import com.mahmodyasser.automationexercise.pages.ProductsPage;
 import com.mahmodyasser.automationexercise.support.TestAccount;
 import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 /**
- * TC-AE-42..46, 53: checkout for the registered user, ending with account deletion
- * as cleanup. Sequential; depends on AuthAccountTest having registered the
- * shared TestAccount earlier in the suite.
+ * TC-AE-42..46, 53: checkout, ending with account deletion. Independent:
+ * registers its own unique account in @BeforeClass, so it runs standalone.
  */
 public class CheckoutTest extends BaseTest {
+    private final String email = "checkout_" + System.currentTimeMillis() + "@test.com";
+    private boolean accountCreated;
+    private boolean accountDeleted;
+
+    @BeforeClass(alwaysRun = true)
+    public void registerOwnAccount() {
+        HomePage home = home(); home.openHome(); home.clickNav("/login");
+        LoginPage login = new LoginPage(driver, wait);
+        login.signup(TestAccount.NAME, email);
+        login.fillRegistrationForm(TestAccount.PASSWORD);
+        login.clickContinue();
+        accountCreated = true;
+        home.logout();
+    }
 
     private HomePage home() {
         return new HomePage(driver, wait);
@@ -29,7 +43,7 @@ public class CheckoutTest extends BaseTest {
     public void loginAddProductAndProceedToCheckout() {
         LoginPage login = new LoginPage(driver, wait);
         login.open();
-        login.login(TestAccount.EMAIL, TestAccount.PASSWORD);
+        login.login(email, TestAccount.PASSWORD);
         Assert.assertTrue(home().loggedInAsText().contains(TestAccount.NAME),
             "Not logged in as " + TestAccount.NAME);
 
@@ -97,6 +111,7 @@ public class CheckoutTest extends BaseTest {
         description = "TC-AE-46 Delete account (cleanup)")
     public void deleteAccount() {
         home().deleteAccount();
+        accountDeleted = true;
         LoginPage login = new LoginPage(driver, wait);
         Assert.assertTrue(login.accountDeletedText().equalsIgnoreCase("Account Deleted!"), "Was: " + login.accountDeletedText());
         login.clickContinue();

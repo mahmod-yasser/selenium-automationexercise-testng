@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<!-- Class order matters: AuthAccountTest registers the shared account that
-     CheckoutTest then checks out with and deletes as cleanup. -->
+<!-- Classes are independent: Auth and Checkout each register/delete their own account. -->
 <suite name="AutomationExercise Suite">
     <test name="Tests">
         <classes>
