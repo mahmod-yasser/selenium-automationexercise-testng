@@ -26,7 +26,11 @@ public class ProductsPage extends BasePage {
 
     public int productCount() {
         dismissAds();
-        return visAll(By.cssSelector(".features_items .product-image-wrapper")).size();
+        // Wait for the listing heading, not a product card: a no-results
+        // search legitimately has zero cards and must return 0, not time out.
+        vis(By.cssSelector(".features_items h2.title"));
+        return driver.findElements(By.cssSelector(
+            ".features_items .product-image-wrapper")).size();
     }
 
     public String firstProductName() {
