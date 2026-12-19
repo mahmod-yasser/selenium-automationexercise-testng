@@ -36,13 +36,9 @@ public class ContactPage extends BasePage {
     }
 
     public void clickHome() {
+        // No fallback navigation: if the Home button is broken this must fail,
+        // not silently navigate home and pass.
         click(By.xpath("//span[contains(text(),'Home')]/parent::a"));
-        try {
-            wait.until(d -> !d.getCurrentUrl().contains("/contact_us"));
-        } catch (org.openqa.selenium.TimeoutException e) {
-            // Ad vignette can swallow the navigation; clear it and go home directly.
-            dismissAds();
-            driver.get(BASE);
-        }
+        wait.until(d -> !d.getCurrentUrl().contains("/contact_us"));
     }
 }
