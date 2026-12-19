@@ -32,7 +32,10 @@ public abstract class BasePage {
         try {
             String url = driver.getCurrentUrl();
             if (url != null && url.contains("#google_vignette")) {
-                // Full-page vignette interstitial: reload the intended page.
+                // Full-page vignette interstitial: reloads the CURRENT page
+                // (the URL in the address bar), not necessarily the page the
+                // last click was heading to, and can wipe a half-filled form.
+                // Ad hosts are blocked in CI, so this is a rare fallback.
                 driver.get(url.replace("#google_vignette", ""));
             }
             js().executeScript(
