@@ -32,12 +32,14 @@ public class CartPage extends BasePage {
 
     public boolean hasItem(String productName) {
         dismissAds();
+        wait.until(d -> !d.findElements(By.cssSelector("table#cart_info_table, #empty_cart")).isEmpty());
         return !driver.findElements(rowBy(productName)).isEmpty();
     }
 
     /** Quantity in cart, 0 if the product is not there. */
     public int quantityOf(String productName) {
         dismissAds();
+        wait.until(d -> !d.findElements(By.cssSelector("table#cart_info_table, #empty_cart")).isEmpty());
         if (driver.findElements(rowBy(productName)).isEmpty()) return 0;
         return Integer.parseInt(rowQuantity(productName));
     }

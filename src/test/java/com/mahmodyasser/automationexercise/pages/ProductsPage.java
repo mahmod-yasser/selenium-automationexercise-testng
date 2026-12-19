@@ -26,7 +26,7 @@ public class ProductsPage extends BasePage {
 
     public int productCount() {
         dismissAds();
-        return driver.findElements(By.cssSelector(".features_items .product-image-wrapper")).size();
+        return visAll(By.cssSelector(".features_items .product-image-wrapper")).size();
     }
 
     public String firstProductName() {

@@ -176,8 +176,12 @@ public abstract class BasePage {
 
     public boolean subscriptionSuccessVisible() {
         dismissAds();
-        return driver.findElements(By.id("success-subscribe")).stream()
-            .anyMatch(WebElement::isDisplayed);
+        try {
+            return wait.until(d -> d.findElements(By.id("success-subscribe")).stream()
+                .anyMatch(WebElement::isDisplayed));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
     }
 
     /** Browser-native validation message for the (type=email) subscription field. */

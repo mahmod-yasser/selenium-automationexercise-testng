@@ -13,7 +13,7 @@ public class BaseTest {
         String proxy=System.getenv("CHROME_PROXY"); if(proxy!=null&&!proxy.isBlank()) o.addArguments("--proxy-server="+proxy,"--ignore-certificate-errors");
         String bin=System.getenv("CHROME_BIN"); if(bin!=null&&!bin.isBlank()) o.setBinary(bin);
         driver=new ChromeDriver(o);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
+        // Explicit waits only: mixing implicit + explicit waits is unpredictable.
         wait=new WebDriverWait(driver,Duration.ofSeconds(25));
     }
     public WebDriver driver() { return driver; }
