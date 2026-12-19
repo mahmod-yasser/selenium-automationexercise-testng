@@ -30,6 +30,11 @@ public abstract class BasePage {
     /** Remove ad overlays that intercept clicks on this site. */
     public void dismissAds() {
         try {
+            String url = driver.getCurrentUrl();
+            if (url != null && url.contains("#google_vignette")) {
+                // Full-page vignette interstitial: reload the intended page.
+                driver.get(url.replace("#google_vignette", ""));
+            }
             js().executeScript(
                 "document.querySelectorAll('#google_vignette,iframe[title=\"Advertisement\"],[id^=\"aswift_\"],"
                     + "iframe[id^=\"google_ads\"],ins.adsbygoogle').forEach(e=>e.remove());");
