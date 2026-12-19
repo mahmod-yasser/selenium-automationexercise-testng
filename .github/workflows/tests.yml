@@ -10,8 +10,8 @@ jobs:
       - id: setup-chrome
         uses: browser-actions/setup-chrome@v1
         with:
-          chrome-version: "159"
-      - run: mvn -B test
+          install-chromedriver: true
+      - run: mvn -B test -Dwebdriver.chrome.driver=${{ steps.setup-chrome.outputs.chromedriver-path }}
         env:
           CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
       - if: failure()
