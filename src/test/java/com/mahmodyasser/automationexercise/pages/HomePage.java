@@ -49,6 +49,12 @@ public class HomePage extends BasePage {
      * The carousel auto-rotates, so the first item in the DOM is clicked via JS
      * for determinism instead of whichever slide happens to be active.
      */
+    public String firstRecommendedName() {
+        dismissAds();
+        return vis(By.cssSelector(".recommended_items .productinfo"))
+            .findElement(By.tagName("p")).getText().trim();
+    }
+
     public String addFirstRecommendedToCart() {
         dismissAds();
         WebElement item = vis(By.cssSelector(".recommended_items .productinfo"));

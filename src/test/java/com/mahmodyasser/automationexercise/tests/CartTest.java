@@ -72,11 +72,16 @@ public class CartTest extends BaseTest {
     public void addRecommendedItemToCart() {
         HomePage home = new HomePage(driver, wait);
         home.openHome();
-        String recommendedName = home.addFirstRecommendedToCart();
+        String recommendedName = home.firstRecommendedName();
+        CartPage cart = cart();
+        cart.open();
+        int quantityBefore = cart.quantityOf(recommendedName);
+        home.openHome();
+        Assert.assertEquals(home.addFirstRecommendedToCart(), recommendedName);
         Assert.assertEquals(home.cartModalTitle(), "Added!");
         home.viewCartFromModal();
-        Assert.assertTrue(cart().hasItem(recommendedName),
-            "Recommended item '" + recommendedName + "' not found in cart");
+        Assert.assertEquals(cart.quantityOf(recommendedName), quantityBefore + 1,
+            "Recommended item quantity should increase by 1 (was " + quantityBefore + ")");
     }
 
     @Test(priority = 5, dependsOnMethods = "addRecommendedItemToCart",

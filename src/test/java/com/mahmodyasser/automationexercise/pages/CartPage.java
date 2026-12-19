@@ -35,6 +35,13 @@ public class CartPage extends BasePage {
         return !driver.findElements(rowBy(productName)).isEmpty();
     }
 
+    /** Quantity in cart, 0 if the product is not there. */
+    public int quantityOf(String productName) {
+        dismissAds();
+        if (driver.findElements(rowBy(productName)).isEmpty()) return 0;
+        return Integer.parseInt(rowQuantity(productName));
+    }
+
     public String rowPrice(String productName) {
         return text(By.xpath(rowXpath(productName) + "//td[@class='cart_price']/p"));
     }
