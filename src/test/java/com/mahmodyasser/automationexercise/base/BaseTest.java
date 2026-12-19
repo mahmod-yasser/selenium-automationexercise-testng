@@ -16,6 +16,7 @@ public class BaseTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
         wait=new WebDriverWait(driver,Duration.ofSeconds(25));
     }
+    public WebDriver driver() { return driver; }
     @AfterClass(alwaysRun=true) public void tearDown(){ if(driver!=null) driver.quit(); }
     /** Remove ad overlays that intercept clicks on this site. */
     protected void dismissAds() {

@@ -2,6 +2,7 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!-- Classes are independent: Auth and Checkout each register/delete their own account. -->
 <suite name="AutomationExercise Suite">
+    <listeners><listener class-name="com.mahmodyasser.automationexercise.support.ScreenshotListener"/></listeners>
     <test name="Tests">
         <classes>
             <class name="com.mahmodyasser.automationexercise.tests.HomeNavigationTest"/>
