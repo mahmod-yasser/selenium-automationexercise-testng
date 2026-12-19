@@ -61,9 +61,17 @@ public abstract class BasePage {
         js().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
         try {
             element.click();
-        } catch (ElementNotInteractableException | org.openqa.selenium.StaleElementReferenceException ex) {
+        } catch (ElementNotInteractableException | org.openqa.selenium.ElementClickInterceptedException ex) {
             dismissAds();
-            js().executeScript("arguments[0].click();", element);
+            js().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+            try {
+                element.click();
+            } catch (ElementNotInteractableException | org.openqa.selenium.ElementClickInterceptedException retryEx) {
+                // JS click can hide a genuinely unclickable element: log every use.
+                System.out.println("[JS-CLICK-FALLBACK] " + element + " : " + retryEx.getClass().getSimpleName());
+                dismissAds();
+                js().executeScript("arguments[0].click();", element);
+            }
         }
     }
 

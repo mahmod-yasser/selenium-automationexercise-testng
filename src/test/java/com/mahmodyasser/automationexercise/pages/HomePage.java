@@ -46,8 +46,7 @@ public class HomePage extends BasePage {
 
     /**
      * Add the first recommended item to the cart and return its product name.
-     * The carousel auto-rotates, so the first item in the DOM is clicked via JS
-     * for determinism instead of whichever slide happens to be active.
+     * Uses a real click (BasePage retry + logged JS fallback).
      */
     public String firstRecommendedName() {
         dismissAds();
@@ -60,8 +59,7 @@ public class HomePage extends BasePage {
         WebElement item = vis(By.cssSelector(".recommended_items .productinfo"));
         String name = item.findElement(By.tagName("p")).getText().trim();
         WebElement addButton = item.findElement(By.cssSelector("a.add-to-cart"));
-        dismissAds();
-        js().executeScript("arguments[0].click();", addButton);
+        clickElement(addButton);
         return name;
     }
 
