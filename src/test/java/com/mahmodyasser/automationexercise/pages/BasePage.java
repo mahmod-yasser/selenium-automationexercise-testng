@@ -116,6 +116,15 @@ public abstract class BasePage {
         return wait.until(d -> d.findElements(by).stream().anyMatch(WebElement::isDisplayed));
     }
 
+    /** Visible page heading (h1/h2) containing text - not nav/header text. */
+    public boolean headingVisible(String text) {
+        dismissAds();
+        String lower = text.toLowerCase();
+        By by = By.xpath("//*[self::h1 or self::h2][contains(translate(normalize-space(.),"
+            + "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + lower + "')]");
+        return wait.until(d -> d.findElements(by).stream().anyMatch(WebElement::isDisplayed));
+    }
+
     // --- Site-wide header ---
     public String loggedInAsText() {
         return text(By.xpath("//a[contains(text(),'Logged in as')]"));

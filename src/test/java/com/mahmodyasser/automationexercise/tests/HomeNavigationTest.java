@@ -43,7 +43,9 @@ public class HomeNavigationTest extends BaseTest {
         home.clickNav(href);
         Assert.assertTrue(home.waitUrlContains(urlPart),
             "Expected URL to contain " + urlPart + " but was " + home.currentUrl());
-        Assert.assertTrue(home.textVisible(expectedText),
-            "Expected text not visible: " + expectedText);
+        // Heading-scoped: "Test Cases" also appears in the nav, so a whole-page
+        // text search would pass even if the page itself failed to load.
+        Assert.assertTrue(home.headingVisible(expectedText),
+            "Expected page heading not visible: " + expectedText);
     }
 }
