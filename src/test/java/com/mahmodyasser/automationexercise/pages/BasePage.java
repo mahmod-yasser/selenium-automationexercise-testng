@@ -177,7 +177,10 @@ public abstract class BasePage {
     public boolean subscriptionSuccessVisible() {
         dismissAds();
         try {
-            return wait.until(d -> d.findElements(By.id("success-subscribe")).stream()
+            // Short wait: TC-51 asserts this is NOT shown for an invalid email,
+            // so the full explicit wait would just burn time.
+            return new WebDriverWait(driver, java.time.Duration.ofSeconds(3))
+                .until(d -> d.findElements(By.id("success-subscribe")).stream()
                 .anyMatch(WebElement::isDisplayed));
         } catch (org.openqa.selenium.TimeoutException e) {
             return false;
