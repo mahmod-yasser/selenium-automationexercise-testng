@@ -54,7 +54,7 @@ src/test/java/com/mahmodyasser/automationexercise/
 
 ## Tech
 
-Java 17 · Selenium WebDriver 4.21 · TestNG 7.10 · Maven. Selenium Manager resolves ChromeDriver.
+Java 17 · Selenium WebDriver 4.55 · TestNG 7.10 · Maven. Selenium Manager resolves ChromeDriver.
 
 ## Run
 
