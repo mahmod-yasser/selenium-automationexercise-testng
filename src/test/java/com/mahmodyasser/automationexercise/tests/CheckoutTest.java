@@ -8,6 +8,7 @@ import com.mahmodyasser.automationexercise.pages.LoginPage;
 import com.mahmodyasser.automationexercise.pages.ProductsPage;
 import com.mahmodyasser.automationexercise.support.TestAccount;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -115,5 +116,19 @@ public class CheckoutTest extends BaseTest {
         LoginPage login = new LoginPage(driver, wait);
         Assert.assertTrue(login.accountDeletedText().equalsIgnoreCase("Account Deleted!"), "Was: " + login.accountDeletedText());
         login.clickContinue();
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void deleteAccountCleanup() {
+        if (!accountCreated || accountDeleted || driver == null) return;
+        try {
+            home().openHome();
+            if (driver.findElements(org.openqa.selenium.By.cssSelector(".shop-menu a[href='/delete_account']")).isEmpty()) {
+                LoginPage login = new LoginPage(driver, wait); login.open(); login.login(email, TestAccount.PASSWORD);
+            }
+            home().deleteAccount();
+            new LoginPage(driver, wait).clickContinue();
+        } catch (Exception ignored) {
+        }
     }
 }

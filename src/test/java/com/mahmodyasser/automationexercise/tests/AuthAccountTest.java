@@ -5,6 +5,7 @@ import com.mahmodyasser.automationexercise.pages.HomePage;
 import com.mahmodyasser.automationexercise.pages.LoginPage;
 import com.mahmodyasser.automationexercise.support.TestAccount;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 /**
@@ -13,6 +14,7 @@ import org.testng.annotations.Test;
  * account is deleted at the end of CheckoutTest.
  */
 public class AuthAccountTest extends BaseTest {
+    private boolean registered;
 
     private HomePage home() {
         return new HomePage(driver, wait);
@@ -34,6 +36,7 @@ public class AuthAccountTest extends BaseTest {
         login.fillRegistrationForm(TestAccount.PASSWORD);
         Assert.assertTrue(login.accountCreatedText().equalsIgnoreCase("Account Created!"), "Was: " + login.accountCreatedText());
         login.clickContinue();
+        registered = true;
         Assert.assertTrue(home.loggedInAsText().contains(TestAccount.NAME),
             "Not logged in as " + TestAccount.NAME);
     }
@@ -90,5 +93,19 @@ public class AuthAccountTest extends BaseTest {
         login.open();
         login.login("unknown_" + System.currentTimeMillis() + "@test.com", TestAccount.PASSWORD);
         Assert.assertEquals(login.loginErrorText(), "Your email or password is incorrect!");
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void deleteAccountCleanup() {
+        if (!registered || driver == null) return;
+        try {
+            home().openHome();
+            if (driver.findElements(org.openqa.selenium.By.cssSelector(".shop-menu a[href='/delete_account']")).isEmpty()) {
+                LoginPage login = login(); login.open(); login.login(TestAccount.EMAIL, TestAccount.PASSWORD);
+            }
+            home().deleteAccount();
+            new LoginPage(driver, wait).clickContinue();
+        } catch (Exception ignored) {
+        }
     }
 }
