@@ -128,7 +128,7 @@ public abstract class BasePage {
     public boolean headingVisible(String text) {
         dismissAds();
         String lower = text.toLowerCase();
-        By by = By.xpath("//*[self::h1 or self::h2][contains(translate(normalize-space(.),"
+        By by = By.xpath("//*[self::h1 or self::h2 or (self::li and contains(@class,'active'))][contains(translate(normalize-space(.),"
             + "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + lower + "')]");
         return wait.until(d -> d.findElements(by).stream().anyMatch(WebElement::isDisplayed));
     }
