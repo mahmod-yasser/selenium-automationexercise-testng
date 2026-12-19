@@ -1,5 +1,8 @@
 # Selenium + Java + TestNG — AutomationExercise
 
+[![Tests](https://github.com/mahmod-yasser/selenium-automationexercise-testng/actions/workflows/tests.yml/badge.svg)](https://github.com/mahmod-yasser/selenium-automationexercise-testng/actions/workflows/tests.yml)
+
+
 E2E UI automation practice project against [automationexercise.com](https://www.automationexercise.com/),
 following the site's own published test cases where UI-sensible.
 
