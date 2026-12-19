@@ -27,8 +27,8 @@ public class CheckoutTest extends BaseTest {
         LoginPage login = new LoginPage(driver, wait);
         login.signup(TestAccount.NAME, email);
         login.fillRegistrationForm(TestAccount.PASSWORD);
+        accountCreated = true; // right after Create Account click
         login.clickContinue();
-        accountCreated = true;
         home.logout();
     }
 
@@ -112,9 +112,9 @@ public class CheckoutTest extends BaseTest {
         description = "TC-AE-46 Delete account (cleanup)")
     public void deleteAccount() {
         home().deleteAccount();
-        accountDeleted = true;
         LoginPage login = new LoginPage(driver, wait);
         Assert.assertTrue(login.accountDeletedText().equalsIgnoreCase("Account Deleted!"), "Was: " + login.accountDeletedText());
+        accountDeleted = true; // only after deletion is confirmed
         login.clickContinue();
     }
 
@@ -128,7 +128,8 @@ public class CheckoutTest extends BaseTest {
             }
             home().deleteAccount();
             new LoginPage(driver, wait).clickContinue();
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            System.err.println("Account cleanup failed: " + e);
         }
     }
 }

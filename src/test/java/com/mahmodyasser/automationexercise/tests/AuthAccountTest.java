@@ -45,9 +45,9 @@ public class AuthAccountTest extends BaseTest {
         Assert.assertTrue(login.signupHeadingVisible(), "'New User Signup!' heading not visible");
         login.signup(TestAccount.NAME, TestAccount.EMAIL);
         login.fillRegistrationForm(TestAccount.PASSWORD);
+        registered = true; // set right after Create Account click so cleanup always runs
         Assert.assertTrue(login.accountCreatedText().equalsIgnoreCase("Account Created!"), "Was: " + login.accountCreatedText());
         login.clickContinue();
-        registered = true;
         Assert.assertTrue(home.loggedInAsText().contains(TestAccount.NAME),
             "Not logged in as " + TestAccount.NAME);
     }
@@ -115,7 +115,8 @@ public class AuthAccountTest extends BaseTest {
             }
             home().deleteAccount();
             new LoginPage(driver, wait).clickContinue();
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            System.err.println("Account cleanup failed: " + e);
         }
     }
 }
