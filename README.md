@@ -30,7 +30,7 @@ categories ×4, brands ×3, search terms ×5). Scenarios: [TEST_CASES.md](TEST_C
   download-invoice link, then account deletion as cleanup.
 
 Guest areas run independently; cart, account and checkout classes are sequential
-where state matters (one shared registered account, deleted at the end).
+where state matters (each account class registers and deletes its own account).
 Includes ad-overlay handling — the site's Google vignette/ads intercept clicks
 and are the main flakiness source — with a JS-click fallback.
 
@@ -48,7 +48,7 @@ src/test/java/com/mahmodyasser/automationexercise/
 │   ├── CartPage.java           # cart rows, remove, proceed to checkout
 │   ├── CheckoutPage.java       # address/review, payment, order placed/invoice
 │   └── ContactPage.java        # Get In Touch form
-├── support/TestAccount.java    # shared registered account (unique email per run)
+├── support/TestAccount.java    # AuthAccountTest account credentials (unique email per run)
 └── tests/                      # one class per area, wired in testng.xml
 ```
 

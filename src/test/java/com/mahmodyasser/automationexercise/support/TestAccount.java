@@ -1,9 +1,9 @@
 package com.mahmodyasser.automationexercise.support;
 
 /**
- * The one registered account shared by the sequential auth/checkout classes.
- * A unique email per JVM run keeps reruns independent of previous registrations;
- * the account is deleted as cleanup at the end of the checkout flow.
+ * Credentials for AuthAccountTest's own registered account (unique email per
+ * JVM run). CheckoutTest registers a separate account of its own; each class
+ * deletes its account in @AfterClass(alwaysRun = true).
  */
 public final class TestAccount {
     public static final String NAME = "Mahmod QA";

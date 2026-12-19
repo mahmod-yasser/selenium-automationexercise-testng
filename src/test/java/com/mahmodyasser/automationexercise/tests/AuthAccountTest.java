@@ -9,9 +9,9 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 /**
- * TC-AE-36..41, 52: account lifecycle. Sequential because every step depends on the
- * one registered account (unique email per run, shared via TestAccount); the
- * account is deleted at the end of CheckoutTest.
+ * TC-AE-36..41, 52: account lifecycle on this class's own registered account
+ * (unique email per run via TestAccount), deleted in @AfterClass cleanup.
+ * CheckoutTest registers and deletes a separate account of its own.
  */
 public class AuthAccountTest extends BaseTest {
     private boolean registered;
