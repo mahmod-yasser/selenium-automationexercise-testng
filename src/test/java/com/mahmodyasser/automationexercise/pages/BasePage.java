@@ -61,12 +61,12 @@ public abstract class BasePage {
         js().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
         try {
             element.click();
-        } catch (ElementNotInteractableException | org.openqa.selenium.ElementClickInterceptedException ex) {
+        } catch (ElementNotInteractableException ex) {
             dismissAds();
             js().executeScript("arguments[0].scrollIntoView({block:'center'});", element);
             try {
                 element.click();
-            } catch (ElementNotInteractableException | org.openqa.selenium.ElementClickInterceptedException retryEx) {
+            } catch (ElementNotInteractableException retryEx) {
                 // JS click can hide a genuinely unclickable element: log every use.
                 System.out.println("[JS-CLICK-FALLBACK] " + element + " : " + retryEx.getClass().getSimpleName());
                 dismissAds();
