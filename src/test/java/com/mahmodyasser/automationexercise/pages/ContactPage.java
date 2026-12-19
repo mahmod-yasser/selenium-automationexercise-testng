@@ -38,7 +38,17 @@ public class ContactPage extends BasePage {
     public void clickHome() {
         // No fallback navigation: if the Home button is broken this must fail,
         // not silently navigate home and pass.
-        click(By.xpath("//span[contains(text(),'Home')]/parent::a"));
-        wait.until(d -> !d.getCurrentUrl().contains("/contact_us"));
+        By home = By.xpath("//span[contains(text(),'Home')]/parent::a");
+        click(home);
+        try {
+            new WebDriverWait(driver, java.time.Duration.ofSeconds(5))
+                .until(d -> !d.getCurrentUrl().contains("/contact_us"));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            // An ad overlay may have swallowed the first click: dismiss ads
+            // and click Home again (still no direct navigation fallback).
+            dismissAds();
+            click(home);
+            wait.until(d -> !d.getCurrentUrl().contains("/contact_us"));
+        }
     }
 }
