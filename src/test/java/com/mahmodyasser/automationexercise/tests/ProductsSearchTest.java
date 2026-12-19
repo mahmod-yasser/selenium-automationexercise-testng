@@ -107,7 +107,7 @@ public class ProductsSearchTest extends BaseTest {
         Assert.assertEquals(products.cartModalTitle(), "Added!");
         products.continueShoppingFromModal();
         Assert.assertTrue(products.waitCartModalHidden(), "Cart modal still visible after Continue Shopping");
-        Assert.assertTrue(products.currentUrl().contains("/products"),
+        Assert.assertTrue(products.waitUrlContains("/products"),
             "Expected to stay on products page, was " + products.currentUrl());
         Assert.assertTrue(products.listingHeading().equalsIgnoreCase("All Products"), "Heading was: " + products.listingHeading());
     }

@@ -41,7 +41,7 @@ public class HomeNavigationTest extends BaseTest {
         HomePage home = home();
         home.openHome();
         home.clickNav(href);
-        Assert.assertTrue(home.currentUrl().contains(urlPart),
+        Assert.assertTrue(home.waitUrlContains(urlPart),
             "Expected URL to contain " + urlPart + " but was " + home.currentUrl());
         Assert.assertTrue(home.textVisible(expectedText),
             "Expected text not visible: " + expectedText);

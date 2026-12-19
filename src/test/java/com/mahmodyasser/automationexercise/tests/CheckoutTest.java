@@ -57,7 +57,7 @@ public class CheckoutTest extends BaseTest {
         CartPage cart = new CartPage(driver, wait);
         Assert.assertTrue(cart.hasItem("Blue Top"), "Blue Top not in cart before checkout");
         cart.proceedToCheckout();
-        Assert.assertTrue(cart.currentUrl().contains("/checkout"),
+        Assert.assertTrue(cart.waitUrlContains("/checkout"),
             "Expected checkout page, was " + cart.currentUrl());
     }
 
@@ -90,7 +90,7 @@ public class CheckoutTest extends BaseTest {
     public void placeOrderAndPay() {
         CheckoutPage checkout = checkout();
         checkout.enterCommentAndPlaceOrder("Automated practice order - please ignore.");
-        Assert.assertTrue(checkout.currentUrl().contains("/payment"),
+        Assert.assertTrue(checkout.waitUrlContains("/payment"),
             "Expected payment page, was " + checkout.currentUrl());
         checkout.pay(TestAccount.NAME, "4111111111111111", "123", "12", "2030");
     }

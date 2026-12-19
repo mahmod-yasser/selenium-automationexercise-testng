@@ -75,7 +75,7 @@ public class AuthAccountTest extends BaseTest {
     public void emptyLogin() {
         LoginPage login = openLoginLoggedOut();
         login.login("", "");
-        Assert.assertTrue(login.currentUrl().contains("/login"),
+        Assert.assertTrue(login.waitUrlContains("/login"),
             "Empty login should stay on the login page, was " + login.currentUrl());
         Assert.assertFalse(login.loginEmailValidationMessage().isBlank(),
             "Expected a browser validation message for the empty email field");

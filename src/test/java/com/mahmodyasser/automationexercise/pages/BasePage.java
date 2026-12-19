@@ -97,6 +97,11 @@ public abstract class BasePage {
         return driver.getCurrentUrl();
     }
 
+    /** Wait for navigation instead of reading the URL immediately after a click. */
+    public boolean waitUrlContains(String part) {
+        return wait.until(ExpectedConditions.urlContains(part));
+    }
+
     public String title() {
         return driver.getTitle();
     }

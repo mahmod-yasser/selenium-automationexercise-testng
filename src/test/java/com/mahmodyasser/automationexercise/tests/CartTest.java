@@ -27,7 +27,7 @@ public class CartTest extends BaseTest {
         Assert.assertTrue(cart.emptyCartMessageVisible(), "Empty-cart message not visible");
         Assert.assertTrue(cart.textVisible("Cart is empty!"), "'Cart is empty!' text not visible");
         cart.clickEmptyCartProductsLink();
-        Assert.assertTrue(cart.currentUrl().contains("/products"),
+        Assert.assertTrue(cart.waitUrlContains("/products"),
             "Expected products page, was " + cart.currentUrl());
         Assert.assertTrue(new ProductsPage(driver, wait).listingHeading().equalsIgnoreCase("All Products"));
     }
@@ -39,7 +39,7 @@ public class CartTest extends BaseTest {
         products.addToCartFromListing(1);
         Assert.assertEquals(products.cartModalTitle(), "Added!");
         products.viewCartFromModal();
-        Assert.assertTrue(products.currentUrl().contains("/view_cart"),
+        Assert.assertTrue(products.waitUrlContains("/view_cart"),
             "Expected cart page, was " + products.currentUrl());
     }
 
@@ -119,7 +119,7 @@ public class CartTest extends BaseTest {
         Assert.assertTrue(cart.guestCheckoutPromptText().contains("Register / Login"),
             "Guest checkout prompt not shown");
         cart.continueOnCartFromCheckoutModal();
-        Assert.assertTrue(cart.currentUrl().contains("/view_cart"),
+        Assert.assertTrue(cart.waitUrlContains("/view_cart"),
             "Expected to stay on cart page, was " + cart.currentUrl());
         Assert.assertTrue(cart.hasItem("Men Tshirt"), "Men Tshirt missing after Continue On Cart");
     }
