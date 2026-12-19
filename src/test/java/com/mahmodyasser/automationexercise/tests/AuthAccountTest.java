@@ -24,6 +24,17 @@ public class AuthAccountTest extends BaseTest {
         return new LoginPage(driver, wait);
     }
 
+    /** Start from a known state: logged out, on the login page. */
+    private LoginPage openLoginLoggedOut() {
+        home().openHome();
+        if (!driver.findElements(org.openqa.selenium.By.cssSelector(".shop-menu a[href='/logout']")).isEmpty()) {
+            home().logout();
+        }
+        LoginPage login = login();
+        login.open();
+        return login;
+    }
+
     @Test(priority = 1, description = "TC-AE-36 Register a new user with a unique email")
     public void registerNewUser() {
         HomePage home = home();
@@ -44,26 +55,25 @@ public class AuthAccountTest extends BaseTest {
     @Test(priority = 2, dependsOnMethods = "registerNewUser",
         description = "TC-AE-37 Register with an existing email shows an error")
     public void registerWithExistingEmail() {
-        home().logout();
-        LoginPage login = login();
+        LoginPage login = openLoginLoggedOut();
         Assert.assertTrue(login.signupHeadingVisible(), "'New User Signup!' heading not visible");
         login.signup(TestAccount.NAME, TestAccount.EMAIL);
         Assert.assertTrue(login.signupErrorText().contains("Email Address already exist!"),
             "Existing-email error not shown");
     }
 
-    @Test(priority = 3, dependsOnMethods = "registerWithExistingEmail",
+    @Test(priority = 3,
         description = "TC-AE-38 Login with a wrong password shows an error")
     public void invalidLogin() {
-        LoginPage login = login();
+        LoginPage login = openLoginLoggedOut();
         login.login(TestAccount.EMAIL, "WrongPass123");
         Assert.assertEquals(login.loginErrorText(), "Your email or password is incorrect!");
     }
 
-    @Test(priority = 4, dependsOnMethods = "invalidLogin",
+    @Test(priority = 4,
         description = "TC-AE-39 Login with empty fields is blocked by browser validation")
     public void emptyLogin() {
-        LoginPage login = login();
+        LoginPage login = openLoginLoggedOut();
         login.login("", "");
         Assert.assertTrue(login.currentUrl().contains("/login"),
             "Empty login should stay on the login page, was " + login.currentUrl());
@@ -71,26 +81,26 @@ public class AuthAccountTest extends BaseTest {
             "Expected a browser validation message for the empty email field");
     }
 
-    @Test(priority = 5, dependsOnMethods = "emptyLogin",
+    @Test(priority = 5, dependsOnMethods = "registerNewUser",
         description = "TC-AE-40 Login with valid credentials")
     public void validLogin() {
-        login().login(TestAccount.EMAIL, TestAccount.PASSWORD);
+        openLoginLoggedOut().login(TestAccount.EMAIL, TestAccount.PASSWORD);
         Assert.assertTrue(home().loggedInAsText().contains(TestAccount.NAME),
             "Not logged in as " + TestAccount.NAME);
     }
 
-    @Test(priority = 6, dependsOnMethods = "validLogin",
+    @Test(priority = 6, dependsOnMethods = "registerNewUser",
         description = "TC-AE-41 Logout returns to the login page")
     public void logout() {
+        openLoginLoggedOut().login(TestAccount.EMAIL, TestAccount.PASSWORD);
         home().logout();
         Assert.assertTrue(login().loginHeadingVisible(), "'Login to your account' heading not visible");
     }
 
-    @Test(priority = 7, dependsOnMethods = "logout",
+    @Test(priority = 7,
         description = "TC-AE-52 Login with an unknown email shows an error")
     public void loginWithUnknownEmailShowsError() {
-        LoginPage login = login();
-        login.open();
+        LoginPage login = openLoginLoggedOut();
         login.login("unknown_" + System.currentTimeMillis() + "@test.com", TestAccount.PASSWORD);
         Assert.assertEquals(login.loginErrorText(), "Your email or password is incorrect!");
     }
