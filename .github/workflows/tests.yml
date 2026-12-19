@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17', cache: maven }
       - uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: "159"
       - run: mvn -B test
       - if: failure()
         uses: actions/upload-artifact@v4
