@@ -8,6 +8,8 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import java.util.List;
+
 /** TC-AE-16..25, 47: listing, data-driven search, product detail, review, cart modal. */
 public class ProductsSearchTest extends BaseTest {
 
@@ -32,26 +34,30 @@ public class ProductsSearchTest extends BaseTest {
     @DataProvider(name = "searchTerms")
     public Object[][] searchTerms() {
         return new Object[][]{
-            // search term, text the first result's name must contain
-            {"Blue Top", "Blue Top"},           // TC-AE-17
-            {"Men Tshirt", "Men Tshirt"},       // TC-AE-18
-            {"Sleeveless", "Sleeveless Dress"}, // TC-AE-19
-            {"Winter Top", "Winter Top"},       // TC-AE-20
-            {"Dress", "Dress"},                 // TC-AE-21 (multiple matches)
+            // search term, whether every result's name must contain it
+            {"Blue Top", true},     // TC-AE-17
+            {"Men Tshirt", true},   // TC-AE-18
+            {"Sleeveless", true},   // TC-AE-19
+            {"Winter Top", true},   // TC-AE-20
+            {"Dress", false},       // TC-AE-21 (the site also matches by category)
         };
     }
 
     @Test(priority = 2, dataProvider = "searchTerms",
         description = "TC-AE-17..21 Search returns matching products (data-driven)")
-    public void searchReturnsMatches(String term, String expectedInFirstResult) {
+    public void searchReturnsMatches(String term, boolean everyNameMatches) {
         ProductsPage products = products();
         products.open();
         products.search(term);
         Assert.assertTrue(products.listingHeading().equalsIgnoreCase("Searched Products"), "Heading was: " + products.listingHeading());
-        Assert.assertTrue(products.productCount() >= 1, "No results for search: " + term);
-        Assert.assertTrue(products.firstProductName().contains(expectedInFirstResult),
-            "First result '" + products.firstProductName() + "' should contain '"
-                + expectedInFirstResult + "' for search: " + term);
+        List<String> names = products.productNames();
+        List<String> matching = names.stream()
+            .filter(name -> name.toLowerCase().contains(term.toLowerCase())).toList();
+        Assert.assertFalse(matching.isEmpty(),
+            "No result name contains '" + term + "', got " + names);
+        if (everyNameMatches) {
+            Assert.assertEquals(matching, names, "Every result should match '" + term + "'");
+        }
     }
 
     @Test(priority = 3, description = "TC-AE-22 Search with no matches shows an empty result list")

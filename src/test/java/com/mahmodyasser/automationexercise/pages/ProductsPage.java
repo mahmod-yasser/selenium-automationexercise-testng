@@ -2,7 +2,10 @@ package com.mahmodyasser.automationexercise.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.util.List;
 
 /**
  * Product listing pages: All Products, Searched Products, and the category/brand
@@ -35,6 +38,13 @@ public class ProductsPage extends BasePage {
 
     public String firstProductName() {
         return text(By.cssSelector(".features_items .productinfo p"));
+    }
+
+    /** Names of all listed products; empty when the listing has none. */
+    public List<String> productNames() {
+        vis(By.cssSelector(".features_items h2.title"));
+        return driver.findElements(By.cssSelector(".features_items .productinfo p"))
+            .stream().map(WebElement::getText).toList();
     }
 
     public void search(String term) {
