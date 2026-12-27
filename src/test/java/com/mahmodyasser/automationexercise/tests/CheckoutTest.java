@@ -93,6 +93,8 @@ public class CheckoutTest extends BaseTest {
         Assert.assertTrue(checkout.waitUrlContains("/payment"),
             "Expected payment page, was " + checkout.currentUrl());
         checkout.pay(TestAccount.NAME, "4111111111111111", "123", "12", "2030");
+        Assert.assertTrue(checkout.orderPlacedText().equalsIgnoreCase("Order Placed!"),
+            "Payment should place the order, was: " + checkout.orderPlacedText());
     }
 
     @Test(priority = 5, dependsOnMethods = "placeOrderAndPay",
