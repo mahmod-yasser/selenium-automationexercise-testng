@@ -41,7 +41,7 @@ and are the main flakiness source — with a JS-click fallback.
 
 ```
 src/test/java/com/mahmodyasser/automationexercise/
-├── base/BaseTest.java          # driver setup/teardown, dismissAds()
+├── base/BaseTest.java          # driver setup/teardown, ad-host blocking
 ├── pages/                      # Page Objects
 │   ├── BasePage.java           # waits, ad removal, header/cart-modal/subscription widgets
 │   ├── HomePage.java           # nav, category/brand sidebar, recommended items, scroll
