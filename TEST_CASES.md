@@ -22,11 +22,11 @@ Scenarios follow the site's own published test cases where UI-sensible.
 | TC-AE-14 | Brand page: Madame | "Brand - Madame Products", products listed |
 | TC-AE-15 | Brand page: Biba | "Brand - Biba Products", products listed |
 | TC-AE-16 | All Products page | "All Products", 30+ products, first is Blue Top |
-| TC-AE-17 | Search "Blue Top" | "Searched Products", first result Blue Top |
-| TC-AE-18 | Search "Men Tshirt" | First result Men Tshirt |
-| TC-AE-19 | Search "Sleeveless" | First result Sleeveless Dress |
-| TC-AE-20 | Search "Winter Top" | First result Winter Top |
-| TC-AE-21 | Search "Dress" (multiple matches) | Results listed, first name contains "Dress" |
+| TC-AE-17 | Search "Blue Top" | "Searched Products", every result name contains "Blue Top" |
+| TC-AE-18 | Search "Men Tshirt" | Every result name contains "Men Tshirt" |
+| TC-AE-19 | Search "Sleeveless" | Every result name contains "Sleeveless" |
+| TC-AE-20 | Search "Winter Top" | Every result name contains "Winter Top" |
+| TC-AE-21 | Search "Dress" (multiple matches) | At least one result name contains "Dress" (the site also matches by category) |
 | TC-AE-22 | Search nonsense term | "Searched Products", 0 products |
 | TC-AE-23 | Product detail: name/category/price | Blue Top, Women > Tops, Rs. 500 |
 | TC-AE-24 | Product detail: availability/condition/brand/qty | In Stock, New, Polo, quantity 1, Add to cart visible |
@@ -49,7 +49,7 @@ Scenarios follow the site's own published test cases where UI-sensible.
 | TC-AE-41 | Logout | Back on login page |
 | TC-AE-42 | Login, add product, proceed to checkout | `/checkout` reached with Blue Top in cart |
 | TC-AE-43 | Address details + order review | Registered name/street/city, Blue Top, Rs. 500 |
-| TC-AE-44 | Place order, submit payment form | `/payment`, card form accepted |
+| TC-AE-44 | Place order, submit payment form | `/payment`, card form accepted, "Order Placed!" shown |
 | TC-AE-45 | Order placed + invoice link | "Order Placed!", congratulations text, Download Invoice link present, Continue → home |
 | TC-AE-46 | Delete account (cleanup) | "Account Deleted!" |
 | TC-AE-47 | Continue Shopping from the "Added!" modal | Modal closes, stays on `/products`, "All Products" |
